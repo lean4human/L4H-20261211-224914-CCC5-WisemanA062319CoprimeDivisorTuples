@@ -1,3 +1,21 @@
+# Wiseman’s conjecture on pairwise coprime divisor tuples
+
+## Original statement
+
+For a positive integer $m$, let $D(m)$ be the set of its positive divisors. For each positive integer $n$, let $\mathcal{T}_n$ be the set of ordered tuples $(d_1,\ldots,d_n)$ with $d_i\in D(n)$ for every $i$ and $\gcd(d_i,d_j)=1$ whenever $i\ne j$. Prove that for every positive integer $n$,
+
+$$\lvert \mathcal{T}_n\rvert = \lvert D(n^n)\rvert.$$
+
+## Source or original work
+
+Gus Wiseman, OEIS A062319, conjecture in the comment dated May 2, 2021.
+
+## Definitions and assumptions
+
+$n$ is a positive integer. Entries equal to $1$ may occur repeatedly. Tuples are counted by their ordered coordinates.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)

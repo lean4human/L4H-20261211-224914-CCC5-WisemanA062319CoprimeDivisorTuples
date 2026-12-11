@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224914-CCC5-WisemanA062319CoprimeDivisorTuples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $m$, let $D(m)$ be the set of its positive divisors. For each positive integer $n$, let $\\mathcal{T}_n$ be the set of ordered tuples $(d_1,\\ldots,d_n)$ with $d_i\\in D(n)$ for every $i$ and $\\gcd(d_i,d_j)=1$ whenever $i\\ne j$. Prove that for every positive integer $n$,\n\n$$\\lvert \\mathcal{T}_n\\rvert = \\lvert D(n^n)\\rvert.$$",
+          "title": "Wiseman’s conjecture on pairwise coprime divisor tuples",
+          "value": "The identity gives a combinatorial interpretation of the divisor count of a self power using only divisors of the base and pairwise coprimality."
+        },
+        "zh": {
+          "statement": "设 $D(m)$ 为正整数 $m$ 的正约数集合。对每个正整数 $n$，令 $\\mathcal{T}_n$ 为所有有序元组 $(d_1,\\ldots,d_n)$ 构成的集合，其中对每个下标 $i$ 都有 $d_i\\in D(n)$，且 $i\\ne j$ 时有 $\\gcd(d_i,d_j)=1$。证明对每个正整数 $n$ 都有\n\n$$\\lvert \\mathcal{T}_n\\rvert = \\lvert D(n^n)\\rvert.$$",
+          "title": "Gus Wiseman 关于两两互素约数元组的猜想",
+          "value": "这个恒等式把自幂的约数个数解释为仅由底数的约数及两两互素条件决定的组合计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gus Wiseman"
+        ],
+        "locator": "Comments, conjecture by Gus Wiseman dated May 2, 2021",
+        "path": "README.md",
+        "prior_credit": "Gus Wiseman proposed the conjecture on May 2, 2021. Yongkuo Chen gave a proof in the October 12, 2026 comment. The entry also lists a proof note by Bernard Schott dated October 24, 2026.",
+        "revision": "8a11d8d9d120ed67574e14eea7ba8ba58f2addc3",
+        "sha256": "d0a63d3611e81ba2e4b5429dc02a49e0b6fd1317183ab91ad95c4cb8348db0bd"
+      },
+      "state": "preparing",
+      "target_digest": "1e7dd5492478a6144f4757347d74c314b0326cc7a7311938719d7b82df0306ed"
+    }
+  }
 }

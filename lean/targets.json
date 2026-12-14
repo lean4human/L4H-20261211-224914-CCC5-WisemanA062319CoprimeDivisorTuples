@@ -24,6 +24,30 @@
           "value": "这个恒等式把自幂的约数个数解释为仅由底数的约数及两两互素条件决定的组合计数。"
         }
       },
+      "review": {
+        "boundary_cases": "At base one the only admissible tuple contains one entry equal to one, and the self power has exactly one divisor.",
+        "correspondence": {
+          "conclusion": "The number of admissible indexed tuples equals the number of positive divisors of the base raised to itself.",
+          "correspondence": "The Lean target uses the corresponding finite product, coprimality filter and cardinalities. Each tuple has exactly as many positions as the base.",
+          "definitions": "The divisor collections contain positive divisors. A tuple is a function on the finite coordinate type, and pairwise coprimality tests distinct positions.",
+          "hypotheses": "The base is any positive integer, each entry divides it, and different positions carry coprime values. Entries equal to one may repeat.",
+          "reviewer": "site-review-11OMNHjyYFeUaeMAD1Z1BkUYYFpVwEUcCErMJ7o1NnY",
+          "scope": "The target covers the complete diagonal conjecture in Wiseman’s comment. The unordered variant and general length array are cross references.",
+          "source_statement": "Wiseman’s May 2, 2021 comment in OEIS A062319 version 75 asks for equality between the divisor count of the self power and the ordered pairwise coprime divisor tuple count at length equal to the base."
+        },
+        "dependencies": "The target uses Mathlib finite products, filters, natural coprimality and divisor finsets. The pinned upstream proposition unfolds to the target.",
+        "domains": "The base and positive divisors are represented in the naturals. Positions form a finite index type of size equal to the base.",
+        "evidence": {
+          "audit_sha256": "f3f411a1fe34071439ffd0f55932af5ff9dc1374416c3b6625c29d0f280cd5c3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6d1028a958fae5c8da7623f74d0b0fb5bcb06f1818805bf24427e539c1340396"
+        },
+        "nonvacuity": "Every positive base admits the tuple with all entries equal to one. The example at base two also distinguishes coordinate order.",
+        "preparer": "site-publication-087a45ba566c772eb7a944ced2b7cc7858b13ecc",
+        "reviewer": "site-review-11OMNHjyYFeUaeMAD1Z1BkUYYFpVwEUcCErMJ7o1NnY",
+        "source_sha256": "2218bf5eccbee08836fcabdbaacc9782a394eb086511e6ee8aafc82322b3bb58",
+        "target_digest": "1e7dd5492478a6144f4757347d74c314b0326cc7a7311938719d7b82df0306ed"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "087a45ba566c772eb7a944ced2b7cc7858b13ecc",
         "sha256": "2218bf5eccbee08836fcabdbaacc9782a394eb086511e6ee8aafc82322b3bb58"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1e7dd5492478a6144f4757347d74c314b0326cc7a7311938719d7b82df0306ed"
     }
   }

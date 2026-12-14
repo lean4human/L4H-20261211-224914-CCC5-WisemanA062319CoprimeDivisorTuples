@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $\\mathcal{T}_n$ be the set of ordered tuples",
+      "id": "positive-domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $m$, let $D(m)$ be the set of its positive divisors. For each positive integer $n$, let $\\mathcal{T}_n$ be the set of ordered tuples $(d_1,\\ldots,d_n)$ with $d_i\\in D(n)$ for every $i$",
+      "id": "ordered-divisor-tuples",
+      "lean_fragment": "Fintype.piFinset fun _ : Fin n => n.divisors",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\gcd(d_i,d_j)=1$ whenever $i\\ne j$.",
+      "id": "pairwise-coprimality",
+      "lean_fragment": "fun f => ∀ i j, i ≠ j → Nat.Coprime (f i) (f j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n$ is a positive integer. Entries equal to $1$ may occur repeatedly. Tuples are counted by their ordered coordinates.",
+      "id": "unit-and-order",
+      "lean_fragment": "    ((Fintype.piFinset fun _ : Fin n => n.divisors).filter\n      fun f => ∀ i j, i ≠ j → Nat.Coprime (f i) (f j)).card =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$,\n\n$$\\lvert \\mathcal{T}_n\\rvert = \\lvert D(n^n)\\rvert.$$",
+      "id": "divisor-cardinality-equality",
+      "lean_fragment": "  ∀ n : ℕ, 0 < n →\n    ((Fintype.piFinset fun _ : Fin n => n.divisors).filter\n      fun f => ∀ i j, i ≠ j → Nat.Coprime (f i) (f j)).card =\n    (n ^ n).divisors.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-087a45ba566c772eb7a944ced2b7cc7858b13ecc",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the exact equality of finite counts for each positive base. It represents an ordered tuple by its coordinate function and admits repeated entries equal to one.",
+      "credit": "Gus Wiseman proposed the conjecture on May 2, 2021 in OEIS entry A062319. In the same cited version, Yongkuo Chen proved the identity for every positive integer in a comment dated October 12, 2026. The entry also lists a note by Bernard Schott. Trureturing formalized the full identity.",
+      "motivation": "The divisor count of a positive integer raised to itself has a combinatorial interpretation through ordered tuples of positive divisors of the base whose entries at distinct positions are coprime.",
+      "statement": "For a positive integer $m$, let $D(m)$ be the set of its positive divisors. For each positive integer $n$, let $\\mathcal{T}_n$ be the set of ordered tuples $(d_1,\\ldots,d_n)$ with $d_i\\in D(n)$ for every $i$ and $\\gcd(d_i,d_j)=1$ whenever $i\\ne j$. Prove that for every positive integer $n$,\n\n$$\\lvert \\mathcal{T}_n\\rvert = \\lvert D(n^n)\\rvert.$$",
+      "title": "Wiseman’s conjecture on pairwise coprime divisor tuples"
+    },
+    "zh": {
+      "contribution": "冻结目标对每个正底数要求两个有限集合的基数相等。元组以带下标的坐标函数表示，保留顺序，也允许约数一在多个坐标重复出现。",
+      "credit": "Gus Wiseman 于 2021 年 5 月 2 日在 OEIS 条目 A062319 的评论中提出猜想。所引同版条目中，Yongkuo Chen 于 2026 年 10 月 12 日发表覆盖所有正整数的证明。条目也列有 Bernard Schott 的短文。Trureturing 形式化证明了完整恒等式。",
+      "motivation": "正整数自幂的正约数个数有一个组合解释。由底数的正约数组成的有序元组在不同坐标上两两互素，此类元组的个数给出同一计数。",
+      "statement": "设 $D(m)$ 为正整数 $m$ 的正约数集合。对每个正整数 $n$，令 $\\mathcal{T}_n$ 为所有有序元组 $(d_1,\\ldots,d_n)$ 构成的集合，其中对每个下标 $i$ 都有 $d_i\\in D(n)$，且 $i\\ne j$ 时有 $\\gcd(d_i,d_j)=1$。证明对每个正整数 $n$ 都有\n\n$$\\lvert \\mathcal{T}_n\\rvert = \\lvert D(n^n)\\rvert.$$",
+      "title": "Gus Wiseman 关于两两互素约数元组的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224914-CCC5-WisemanA062319CoprimeDivisorTuples",
+  "review_scope": {
+    "boundary_cases": "At base one the only admissible tuple contains one entry equal to one, and the self power has exactly one divisor.",
+    "correspondence": {
+      "conclusion": "The number of admissible indexed tuples equals the number of positive divisors of the base raised to itself.",
+      "correspondence": "The Lean target uses the corresponding finite product, coprimality filter and cardinalities. Each tuple has exactly as many positions as the base.",
+      "definitions": "The divisor collections contain positive divisors. A tuple is a function on the finite coordinate type, and pairwise coprimality tests distinct positions.",
+      "hypotheses": "The base is any positive integer, each entry divides it, and different positions carry coprime values. Entries equal to one may repeat.",
+      "reviewer": "site-review-11OMNHjyYFeUaeMAD1Z1BkUYYFpVwEUcCErMJ7o1NnY",
+      "scope": "The target covers the complete diagonal conjecture in Wiseman’s comment. The unordered variant and general length array are cross references.",
+      "source_statement": "Wiseman’s May 2, 2021 comment in OEIS A062319 version 75 asks for equality between the divisor count of the self power and the ordered pairwise coprime divisor tuple count at length equal to the base."
+    },
+    "dependencies": "The target uses Mathlib finite products, filters, natural coprimality and divisor finsets. The pinned upstream proposition unfolds to the target.",
+    "domains": "The base and positive divisors are represented in the naturals. Positions form a finite index type of size equal to the base.",
+    "nonvacuity": "Every positive base admits the tuple with all entries equal to one. The example at base two also distinguishes coordinate order.",
+    "preparer": "site-publication-087a45ba566c772eb7a944ced2b7cc7858b13ecc",
+    "reviewer": "site-review-11OMNHjyYFeUaeMAD1Z1BkUYYFpVwEUcCErMJ7o1NnY",
+    "source_sha256": "2218bf5eccbee08836fcabdbaacc9782a394eb086511e6ee8aafc82322b3bb58",
+    "target_digest": "1e7dd5492478a6144f4757347d74c314b0326cc7a7311938719d7b82df0306ed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gus Wiseman"
+    ],
+    "locator": "OEIS A062319, revision 75, Comments, Gus Wiseman’s conjecture dated May 2, 2021 and Yongkuo Chen’s proof dated October 12, 2026",
+    "path": "README.md",
+    "prior_credit": "Gus Wiseman proposed the conjecture on May 2, 2021. In OEIS A062319 revision 75, Yongkuo Chen’s comment dated October 12, 2026 proves the counting identity for every positive integer by counting the independent choices for each prime. The entry lists a note by Bernard Schott dated October 24, 2026.",
+    "revision": "087a45ba566c772eb7a944ced2b7cc7858b13ecc",
+    "sha256": "2218bf5eccbee08836fcabdbaacc9782a394eb086511e6ee8aafc82322b3bb58"
+  },
+  "source_digest": "2218bf5eccbee08836fcabdbaacc9782a394eb086511e6ee8aafc82322b3bb58",
+  "sources": {
+    "README.md": {
+      "sha256": "2218bf5eccbee08836fcabdbaacc9782a394eb086511e6ee8aafc82322b3bb58"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ((Fintype.piFinset fun _ : Fin n => n.divisors).filter\n      fun f => ∀ i j, i ≠ j → Nat.Coprime (f i) (f j)).card =\n    (n ^ n).divisors.card\n",
+    "state": "preparing",
+    "target_digest": "1e7dd5492478a6144f4757347d74c314b0326cc7a7311938719d7b82df0306ed"
+  },
+  "target_id": "proposition"
+}

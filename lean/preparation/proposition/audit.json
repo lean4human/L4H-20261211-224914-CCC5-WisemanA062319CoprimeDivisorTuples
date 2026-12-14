@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The examples start at one and Chen states the full validity range from one onward. Zero is outside that range.",
+      "clause": "positive-domain",
+      "conclusion": "For every allowed base the consequent equates the tuple count and the self power divisor count.",
+      "definitions": "A positive integer is represented by a natural number together with the strict inequality from zero.",
+      "dependencies": "The domain uses the natural number order in Mathlib. The finite check reported in the source places no bound on the target.",
+      "hypotheses": "Strict positivity is the sole hypothesis on the base and ensures that the base and its self power are positive.",
+      "nonvacuity": "One and every larger natural number satisfy the hypothesis. The all-ones tuple is admissible for each such base.",
+      "quantifiers": "The outer universal binder applies the identity to every natural number satisfying strict positivity.",
+      "scope_and_credit": "Wiseman posed the identity in his May 2021 comment. Chen states the full positive range in his October 2026 proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At base one the only divisor and the only possible coordinate value is one. The source lists the resulting singleton tuple.",
+      "clause": "ordered-divisor-tuples",
+      "conclusion": "The product supplies exactly the ordered tuples of the required length before the pairwise coprimality filter is applied.",
+      "definitions": "The finite product consists of functions from the coordinate type with every value in the finite set of positive divisors.",
+      "dependencies": "The correspondence uses Mathlib natural divisor finsets and membership in the finite product of a family of finsets.",
+      "hypotheses": "The base is positive, and coordinate membership requires a positive divisor of that same base at every index.",
+      "nonvacuity": "The divisor one belongs to the divisor set for each positive base, so the finite product contains the constant function with value one.",
+      "quantifiers": "Every index in the finite type of size equal to the base is assigned a member of the same divisor set.",
+      "scope_and_credit": "The length is equal to the base in Wiseman’s conjecture. The free length in the upstream proof is an intermediate parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length one tuple has no distinct pair. At greater lengths two entries equal to one meet the pairwise condition.",
+      "clause": "pairwise-coprimality",
+      "conclusion": "The filter retains exactly the divisor tuples in which the entries at every pair of distinct positions have greatest common divisor one.",
+      "definitions": "Natural coprimality means that the greatest common divisor of the two entries is one, as in both language versions.",
+      "dependencies": "The filter uses Mathlib natural coprimality and decidable quantification over the finite coordinate type.",
+      "hypotheses": "The function already assigns a positive divisor at each index. The antecedent in the filter requires distinct indices.",
+      "nonvacuity": "The all-ones tuple passes every test. Two copies of a prime at distinct indices fail the test when the prime divides the base.",
+      "quantifiers": "The filter requires coprimality for every pair of indices that differ.",
+      "scope_and_credit": "Wiseman required pairwise coprimality in the original comment. Chen uses the same condition to count the choices for each prime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For base two the source lists three tuples, including the constant tuple and each order of the mixed pair.",
+      "clause": "unit-and-order",
+      "conclusion": "Repeated ones are allowed, and swapping two unequal entries yields a distinct tuple because the coordinate functions differ.",
+      "definitions": "The indices give the order of the coordinates. The divisor one is coprime to itself and every other natural number.",
+      "dependencies": "Function equality distinguishes coordinate assignments. Natural divisibility and coprimality give the required properties of one.",
+      "hypotheses": "Positive base, divisor membership and coprimality at distinct positions suffice. Entries equal to one can repeat.",
+      "nonvacuity": "The all-ones tuple belongs for every positive base, and the two mixed tuples at base two exhibit ordered counting.",
+      "quantifiers": "Every function on the indexed positions is a distinct ordered choice, and admissibility is checked at pairs of different indices.",
+      "scope_and_credit": "Wiseman’s printed examples specify repetition and order. His reference to the unordered sequence gives a separate count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At base one the self power is one and both sets have one element. The source’s checks through thirty illustrate the universal claim.",
+      "clause": "divisor-cardinality-equality",
+      "conclusion": "The target asserts equality of the two natural number cardinalities in the affirmative direction of the conjecture.",
+      "definitions": "The left cardinality counts the filtered finite product. The right cardinality counts the positive divisors of the self power.",
+      "dependencies": "The target uses Mathlib finite cardinalities, natural powers and divisor finsets. The fixed Trureturing declaration supplies the complete proof.",
+      "hypotheses": "The positivity condition applies to both sides. Divisor membership and pairwise coprimality specify the tuples being counted.",
+      "nonvacuity": "The tuple set contains the constant unit tuple and the self power has divisor one for every allowed base.",
+      "quantifiers": "The equality is asserted for each positive base, using that same base as length and as exponent.",
+      "scope_and_credit": "Wiseman posed the equality and Chen proves it in the same cited OEIS version. The Trureturing declaration proves the entire diagonal identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6d1028a958fae5c8da7623f74d0b0fb5bcb06f1818805bf24427e539c1340396",
+  "repository": "lean4human/L4H-20261211-224914-CCC5-WisemanA062319CoprimeDivisorTuples",
+  "reviewer_operation": "site-review-11OMNHjyYFeUaeMAD1Z1BkUYYFpVwEUcCErMJ7o1NnY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening sentence of the May 2021 comment states the complete equality to be established. Its examples establish the ordered interpretation and the treatment of repeated ones. The October 2026 proof in the same fixed version explicitly covers every positive base. The frozen manuscript and Lean target capture the full domain, coordinate membership, distinct-index coprimality and equality of finite counts. The unordered count and general length array appear as related references. The registered theorem proves the diagonal identity in the affirmative.",
+  "source_digest": "2218bf5eccbee08836fcabdbaacc9782a394eb086511e6ee8aafc82322b3bb58",
+  "target_id": "proposition"
+}

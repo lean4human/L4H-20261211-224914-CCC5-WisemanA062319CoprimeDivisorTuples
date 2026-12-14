@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "reading": {
         "en": {
           "statement": "For a positive integer $m$, let $D(m)$ be the set of its positive divisors. For each positive integer $n$, let $\\mathcal{T}_n$ be the set of ordered tuples $(d_1,\\ldots,d_n)$ with $d_i\\in D(n)$ for every $i$ and $\\gcd(d_i,d_j)=1$ whenever $i\\ne j$. Prove that for every positive integer $n$,\n\n$$\\lvert \\mathcal{T}_n\\rvert = \\lvert D(n^n)\\rvert.$$",
@@ -28,11 +28,11 @@
         "authors": [
           "Gus Wiseman"
         ],
-        "locator": "Comments, conjecture by Gus Wiseman dated May 2, 2021",
+        "locator": "OEIS A062319, revision 75, Comments, Gus Wiseman’s conjecture dated May 2, 2021 and Yongkuo Chen’s proof dated October 12, 2026",
         "path": "README.md",
-        "prior_credit": "Gus Wiseman proposed the conjecture on May 2, 2021. Yongkuo Chen gave a proof in the October 12, 2026 comment. The entry also lists a proof note by Bernard Schott dated October 24, 2026.",
-        "revision": "8a11d8d9d120ed67574e14eea7ba8ba58f2addc3",
-        "sha256": "d0a63d3611e81ba2e4b5429dc02a49e0b6fd1317183ab91ad95c4cb8348db0bd"
+        "prior_credit": "Gus Wiseman proposed the conjecture on May 2, 2021. In OEIS A062319 revision 75, Yongkuo Chen’s comment dated October 12, 2026 proves the counting identity for every positive integer by counting the independent choices for each prime. The entry lists a note by Bernard Schott dated October 24, 2026.",
+        "revision": "087a45ba566c772eb7a944ced2b7cc7858b13ecc",
+        "sha256": "2218bf5eccbee08836fcabdbaacc9782a394eb086511e6ee8aafc82322b3bb58"
       },
       "state": "preparing",
       "target_digest": "1e7dd5492478a6144f4757347d74c314b0326cc7a7311938719d7b82df0306ed"
